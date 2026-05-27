@@ -1,0 +1,690 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Agent Builder · login</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<style>
+  :root {
+    --navy:        #001A7B;
+    --navy-deep:   #000C49;
+    --cyan:        #0BBBEF;
+    --mint:        #1DCD5D;
+    --white:       #FFFFFF;
+    --slate:       rgba(255,255,255,0.62);
+    --hairline:    rgba(255,255,255,0.10);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html, body {
+    width: 100%;
+    height: 100%;
+    background: #0A0F1F;
+    overflow: hidden;
+    font-family: "Geist", ui-sans-serif, system-ui, sans-serif;
+    color: var(--white);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Stage simulating the 60/40 split — 60% left panel + 40% right form */
+  .stage {
+    width: 100%;
+    height: 100vh;
+    display: grid;
+    grid-template-columns: 60fr 40fr;
+  }
+
+  /* =========================================================
+     LEFT PANEL — Agent Builder hero
+     ========================================================= */
+  .panel {
+    position: relative;
+    background:
+      radial-gradient(1100px 800px at 18% 110%, rgba(11,187,239,0.18) 0%, rgba(11,187,239,0) 60%),
+      radial-gradient(900px 700px at 95% -10%, rgba(29,205,93,0.10) 0%, rgba(29,205,93,0) 55%),
+      linear-gradient(160deg, var(--navy) 0%, var(--navy-deep) 100%);
+    overflow: hidden;
+    padding: 40px 56px;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* Ambient pulsing rings */
+  .ring {
+    position: absolute;
+    border: 1px solid rgba(255,255,255,0.05);
+    border-radius: 50%;
+    pointer-events: none;
+  }
+  .ring.r1 { width: 720px; height: 720px; left: -240px; top: -180px; border-color: rgba(11,187,239,0.10); }
+  .ring.r2 { width: 980px; height: 980px; left: -360px; top: -300px; border-color: rgba(11,187,239,0.06); }
+  .ring.r3 { width: 1240px; height: 1240px; left: -480px; top: -420px; border-color: rgba(255,255,255,0.04); }
+
+  /* Faint grid texture */
+  .grid-texture {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+    background-size: 60px 60px;
+    mask-image: radial-gradient(ellipse 70% 70% at 50% 50%, black 30%, transparent 80%);
+    pointer-events: none;
+  }
+
+  /* Top bar */
+  .topbar {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .wordmark {
+    font-family: "Montserrat", sans-serif;
+    font-weight: 800;
+    font-size: 28px;
+    letter-spacing: -0.04em;
+    text-transform: lowercase;
+    color: var(--white);
+  }
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 14px;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.16);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+  }
+  .badge .dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--cyan);
+    box-shadow: 0 0 0 3px rgba(11,187,239,0.25);
+  }
+
+  /* Hero text */
+  .hero {
+    position: relative;
+    z-index: 2;
+    margin-top: 64px;
+    max-width: 640px;
+  }
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--cyan);
+    margin-bottom: 24px;
+    opacity: 0;
+  }
+  .eyebrow::before {
+    content: "";
+    width: 28px; height: 1px;
+    background: var(--cyan);
+  }
+  .headline {
+    font-family: "Montserrat", sans-serif;
+    font-weight: 700;
+    font-size: clamp(40px, 4.4vw, 60px);
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    color: var(--white);
+  }
+  .headline .word { display: inline-block; will-change: transform, opacity; }
+  .headline .accent {
+    background: linear-gradient(135deg, var(--cyan) 0%, var(--mint) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .subline {
+    margin-top: 20px;
+    font-size: 16px;
+    line-height: 1.55;
+    color: var(--slate);
+    max-width: 520px;
+    opacity: 0;
+  }
+
+  /* =========================================================
+     JOURNEY — 3 floating mini-cards connected with curves
+     ========================================================= */
+  .journey {
+    position: relative;
+    z-index: 2;
+    margin-top: 56px;
+    max-width: 720px;
+  }
+
+  /* SVG layer: curves + traveling dot */
+  .journey-svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    overflow: visible;
+  }
+  .journey-svg .path {
+    fill: none;
+    stroke: rgba(255,255,255,0.22);
+    stroke-width: 1.5;
+    stroke-dasharray: 4 6;
+  }
+  .journey-svg .traveler {
+    fill: var(--cyan);
+    filter: drop-shadow(0 0 6px var(--cyan));
+  }
+
+  .journey-row {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    z-index: 1;
+  }
+
+  .step {
+    position: relative;
+    padding: 22px 18px 20px;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.10);
+    border-radius: 14px;
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    opacity: 0;
+    transform: translateY(20px) scale(0.96);
+    will-change: transform, opacity;
+    overflow: hidden;
+  }
+  .step::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 14px;
+    padding: 1px;
+    background: linear-gradient(135deg, rgba(255,255,255,0.18), rgba(255,255,255,0));
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+            mask-composite: exclude;
+    pointer-events: none;
+  }
+
+  .step-num {
+    font-family: "Montserrat", sans-serif;
+    font-weight: 700;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    color: rgba(255,255,255,0.40);
+    margin-bottom: 14px;
+  }
+
+  .step-icon {
+    width: 44px; height: 44px;
+    border-radius: 11px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+    margin-bottom: 14px;
+    position: relative;
+  }
+  .step-icon::after {
+    content: "";
+    position: absolute; inset: -4px;
+    border-radius: 14px;
+    border: 1px solid currentColor;
+    opacity: 0.18;
+  }
+  .step.s1 .step-icon { background: rgba(11,187,239,0.16); color: var(--cyan); }
+  .step.s2 .step-icon { background: rgba(255,255,255,0.10); color: var(--white); }
+  .step.s3 .step-icon { background: rgba(29,205,93,0.16); color: var(--mint); }
+
+  .step-title {
+    font-family: "Montserrat", sans-serif;
+    font-weight: 600;
+    font-size: 17px;
+    line-height: 1.25;
+    color: var(--white);
+    margin-bottom: 6px;
+  }
+  .step-desc {
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--slate);
+  }
+
+  /* Tiny live indicator on step 2 */
+  .live {
+    position: absolute;
+    top: 18px; right: 18px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--mint);
+  }
+  .live .pulse {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--mint);
+    box-shadow: 0 0 0 0 rgba(29,205,93,0.6);
+    animation: pulse 1.6s infinite;
+  }
+  @keyframes pulse {
+    0%   { box-shadow: 0 0 0 0 rgba(29,205,93,0.55); }
+    70%  { box-shadow: 0 0 0 8px rgba(29,205,93,0); }
+    100% { box-shadow: 0 0 0 0 rgba(29,205,93,0); }
+  }
+
+  /* Score chip on step 3 */
+  .score {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 10px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: rgba(29,205,93,0.14);
+    border: 1px solid rgba(29,205,93,0.28);
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--mint);
+  }
+
+  /* =========================================================
+     STATS — 3 aspirational metrics
+     ========================================================= */
+  .stats {
+    position: relative;
+    z-index: 2;
+    margin-top: auto;
+    padding-top: 40px;
+    display: grid;
+    grid-template-columns: repeat(3, auto);
+    gap: 64px;
+    border-top: 1px solid var(--hairline);
+  }
+  .stat {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  .stat-num {
+    font-family: "Montserrat", sans-serif;
+    font-weight: 700;
+    font-size: 36px;
+    line-height: 1;
+    letter-spacing: -0.02em;
+    color: var(--white);
+    display: flex;
+    align-items: baseline;
+    gap: 4px;
+  }
+  .stat-num .suffix {
+    font-size: 22px;
+    color: var(--cyan);
+    font-weight: 600;
+  }
+  .stat-num.mint .suffix { color: var(--mint); }
+  .stat-label {
+    margin-top: 8px;
+    font-size: 12px;
+    letter-spacing: 0.05em;
+    color: var(--slate);
+  }
+
+  /* =========================================================
+     RIGHT — placeholder shadcn form (so the 60/40 reads)
+     ========================================================= */
+  .form-side {
+    background: #FAFBFC;
+    display: flex; align-items: center; justify-content: center;
+    padding: 40px;
+  }
+  .form-card {
+    width: 100%;
+    max-width: 380px;
+    color: #0F172A;
+  }
+  .form-eyebrow {
+    font-size: 11px; font-weight: 600;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--cyan);
+  }
+  .form-h {
+    font-family: "Montserrat", sans-serif;
+    font-weight: 700;
+    font-size: 28px;
+    letter-spacing: -0.015em;
+    margin: 12px 0 8px;
+    color: #001A7B;
+  }
+  .form-sub {
+    color: #64748B;
+    font-size: 14px;
+    line-height: 1.5;
+  }
+  .form-field {
+    margin-top: 18px;
+  }
+  .form-field label {
+    display: block;
+    font-size: 13px;
+    font-weight: 500;
+    color: #0F172A;
+    margin-bottom: 6px;
+  }
+  .form-field input {
+    width: 100%;
+    height: 40px;
+    padding: 0 12px;
+    border: 1px solid #E2E8F0;
+    border-radius: 8px;
+    font: inherit;
+    font-size: 14px;
+    color: #0F172A;
+    background: white;
+  }
+  .form-field input:focus {
+    outline: none;
+    border-color: var(--cyan);
+    box-shadow: 0 0 0 3px rgba(11,187,239,0.18);
+  }
+  .form-row {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-top: 14px;
+    font-size: 13px;
+  }
+  .form-row a { color: var(--cyan); text-decoration: none; font-weight: 500; }
+  .form-btn {
+    width: 100%;
+    height: 42px;
+    margin-top: 18px;
+    background: #001A7B;
+    color: white;
+    font: inherit;
+    font-size: 14px; font-weight: 600;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background 150ms;
+  }
+  .form-btn:hover { background: #002FB7; }
+  .form-divider {
+    margin: 22px 0;
+    display: flex; align-items: center; gap: 12px;
+    color: #94A3B8; font-size: 12px;
+  }
+  .form-divider::before, .form-divider::after {
+    content: ""; flex: 1; height: 1px; background: #E2E8F0;
+  }
+  .form-sso {
+    width: 100%; height: 42px;
+    background: white;
+    color: #0F172A;
+    font: inherit; font-size: 14px; font-weight: 500;
+    border: 1px solid #E2E8F0;
+    border-radius: 8px;
+    cursor: pointer;
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  }
+
+  @media (max-width: 1024px) {
+    .stage { grid-template-columns: 1fr; }
+    .form-side { display: none; }
+    .panel { padding: 32px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="stage">
+
+  <!-- ============================================
+       LEFT — Agent Builder hero panel (60%)
+       ============================================ -->
+  <section class="panel">
+    <div class="ring r1"></div>
+    <div class="ring r2"></div>
+    <div class="ring r3"></div>
+    <div class="grid-texture"></div>
+
+    <header class="topbar">
+      <span class="wordmark">emtelco</span>
+      <span class="badge"><span class="dot"></span> Agent Builder</span>
+    </header>
+
+    <div class="hero">
+      <div class="eyebrow" id="eyebrow">Plataforma de entrenamiento + IA</div>
+      <h1 class="headline" id="headline" aria-label="Tu equipo, potenciado por IA"></h1>
+      <p class="subline" id="subline">
+        Configura agentes virtuales, entrena a tus asesores con clientes simulados
+        y mide la calidad de cada conversación — todo en un mismo lugar.
+      </p>
+    </div>
+
+    <!-- Journey: 3 floating cards + connecting curves -->
+    <div class="journey">
+      <svg class="journey-svg" id="journeySvg" viewBox="0 0 720 220" preserveAspectRatio="none" aria-hidden="true">
+        <!-- Curve from step 1 → step 2 -->
+        <path id="path1" class="path" d="M 120 110 C 200 60, 280 60, 360 110" />
+        <!-- Curve from step 2 → step 3 -->
+        <path id="path2" class="path" d="M 360 110 C 440 160, 520 160, 600 110" />
+        <!-- Traveling dot -->
+        <circle id="traveler" class="traveler" r="4" cx="120" cy="110" />
+      </svg>
+
+      <div class="journey-row">
+
+        <!-- Step 1: configure -->
+        <article class="step s1" data-step="1">
+          <div class="step-num">01 · CONFIGURA</div>
+          <div class="step-icon"><i class="fa-solid fa-sliders"></i></div>
+          <h3 class="step-title">Diseña el agente</h3>
+          <p class="step-desc">Define voz, conocimiento y el guion que tu marca necesita.</p>
+        </article>
+
+        <!-- Step 2: practice (live) -->
+        <article class="step s2" data-step="2">
+          <span class="live"><span class="pulse"></span> En vivo</span>
+          <div class="step-num">02 · ENTRENA</div>
+          <div class="step-icon"><i class="fa-regular fa-comments"></i></div>
+          <h3 class="step-title">Practica con un cliente IA</h3>
+          <p class="step-desc">Tus asesores conversan con escenarios simulados, una y otra vez.</p>
+        </article>
+
+        <!-- Step 3: evaluate -->
+        <article class="step s3" data-step="3">
+          <div class="step-num">03 · EVALÚA</div>
+          <div class="step-icon"><i class="fa-solid fa-chart-line"></i></div>
+          <h3 class="step-title">Score automático</h3>
+          <p class="step-desc">La IA califica empatía, precisión y resolución al instante.</p>
+          <span class="score"><i class="fa-solid fa-circle-check"></i> 92 / 100</span>
+        </article>
+
+      </div>
+    </div>
+
+    <!-- Stats -->
+    <div class="stats">
+      <div class="stat">
+        <div class="stat-num"><span class="counter" data-to="320">0</span><span class="suffix">+</span></div>
+        <div class="stat-label">AGENTES EN PRODUCCIÓN</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num"><span class="counter" data-to="48">0</span>K<span class="suffix">+</span></div>
+        <div class="stat-label">INTERACCIONES SIMULADAS</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num mint"><span class="counter" data-to="94" data-decimals="0">0</span><span class="suffix">%</span></div>
+        <div class="stat-label">SATISFACCIÓN PROMEDIO</div>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ============================================
+       RIGHT — placeholder shadcn form (40%)
+       ============================================ -->
+  <aside class="form-side">
+    <div class="form-card">
+      <div class="form-eyebrow">Bienvenido de vuelta</div>
+      <h2 class="form-h">Inicia sesión</h2>
+      <p class="form-sub">Accede a Agent Builder con tu cuenta corporativa.</p>
+
+      <div class="form-field">
+        <label>Correo corporativo</label>
+        <input type="email" placeholder="tunombre@emtelco.co">
+      </div>
+      <div class="form-field">
+        <label>Contraseña</label>
+        <input type="password" placeholder="••••••••">
+      </div>
+      <div class="form-row">
+        <label style="display:flex;gap:8px;align-items:center;color:#475569;">
+          <input type="checkbox" style="accent-color:#001A7B;"> Recuérdame
+        </label>
+        <a href="#">¿Olvidaste tu contraseña?</a>
+      </div>
+      <button class="form-btn">Continuar</button>
+      <div class="form-divider">o</div>
+      <button class="form-sso"><i class="fa-brands fa-microsoft"></i> Continuar con Microsoft</button>
+    </div>
+  </aside>
+
+</div>
+
+<!-- =========================================================
+     anime.js v4 — entrance + ambient animations
+     ========================================================= -->
+<script type="module">
+  import { animate, stagger, createTimeline, utils } from "https://cdn.jsdelivr.net/npm/animejs@4.0.2/+esm";
+
+  // ---- Split headline into words ------------------------------------
+  const headlineEl = document.getElementById("headline");
+  const text = "Tu equipo, potenciado por IA.";
+  // Highlight "potenciado por IA" with the gradient accent
+  const accentStart = text.indexOf("potenciado");
+  const before = text.slice(0, accentStart);
+  const accent = text.slice(accentStart);
+  const buildWords = (str, isAccent) => str.trim().split(/(\s+)/).map(t => {
+    if (/^\s+$/.test(t)) return t;
+    const span = document.createElement("span");
+    span.className = "word" + (isAccent ? " accent" : "");
+    span.textContent = t;
+    return span.outerHTML;
+  }).join("");
+  headlineEl.innerHTML = buildWords(before, false) + buildWords(accent, true);
+
+  // ---- Timeline ------------------------------------------------------
+  const tl = createTimeline({ defaults: { ease: "out(3)" } });
+
+  tl.add("#eyebrow", {
+    opacity: [0, 1],
+    translateY: [10, 0],
+    duration: 600,
+  })
+  .add(".headline .word", {
+    opacity: [0, 1],
+    translateY: [28, 0],
+    rotateX: [-30, 0],
+    duration: 700,
+    delay: stagger(70),
+  }, "-=300")
+  .add("#subline", {
+    opacity: [0, 1],
+    translateY: [12, 0],
+    duration: 600,
+  }, "-=400")
+  .add(".step", {
+    opacity: [0, 1],
+    translateY: [20, 0],
+    scale: [0.96, 1],
+    duration: 700,
+    delay: stagger(140),
+  }, "-=200")
+  .add(".stat", {
+    opacity: [0, 1],
+    translateY: [12, 0],
+    duration: 500,
+    delay: stagger(120),
+  }, "-=400");
+
+  // ---- Counter animation for stats ----------------------------------
+  document.querySelectorAll(".counter").forEach(el => {
+    const to = parseFloat(el.dataset.to);
+    const obj = { v: 0 };
+    animate(obj, {
+      v: to,
+      duration: 1600,
+      delay: 1200,
+      ease: "out(4)",
+      onUpdate: () => {
+        el.textContent = Math.round(obj.v).toLocaleString("es-CO");
+      }
+    });
+  });
+
+  // ---- Traveling cyan dot along the journey curves -------------------
+  const path1 = document.getElementById("path1");
+  const path2 = document.getElementById("path2");
+  const traveler = document.getElementById("traveler");
+
+  function moveAlong(path, duration, onDone) {
+    const len = path.getTotalLength();
+    const obj = { p: 0 };
+    animate(obj, {
+      p: len,
+      duration,
+      ease: "inOut(2)",
+      onUpdate: () => {
+        const pt = path.getPointAtLength(obj.p);
+        traveler.setAttribute("cx", pt.x);
+        traveler.setAttribute("cy", pt.y);
+      },
+      onComplete: onDone,
+    });
+  }
+
+  function loopTraveler() {
+    moveAlong(path1, 1800, () => {
+      moveAlong(path2, 1800, () => {
+        // pause briefly, then restart
+        setTimeout(loopTraveler, 700);
+        // reset to start (instant)
+        traveler.setAttribute("cx", 120);
+        traveler.setAttribute("cy", 110);
+      });
+    });
+  }
+  // start once the journey has appeared
+  setTimeout(loopTraveler, 2000);
+
+  // ---- Ambient ring breathing ---------------------------------------
+  animate(".ring", {
+    scale: [1, 1.04, 1],
+    opacity: [0.6, 1, 0.6],
+    duration: 6000,
+    delay: stagger(800),
+    ease: "inOut(2)",
+    loop: true,
+  });
+</script>
+
+</body>
+</html>

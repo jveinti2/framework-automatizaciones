@@ -1,0 +1,79 @@
+@import './brand-tokens.css';
+
+/* =========================================================
+   emtelco BrandVibe — capa para el deck de Slidev
+   ========================================================= */
+
+/* Montserrat para todo. "serif/serif-i" se reusan como display Montserrat
+   (mantengo los nombres de clase para no tocar todo el markup). */
+.slidev-layout, .slidev-layout * { font-family: var(--font-sans); }
+.serif   { font-family: var(--font-sans); font-weight: 800; letter-spacing: -0.015em; }
+.serif-i { font-family: var(--font-sans); font-weight: 600; font-style: normal; }
+.eyebrow { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; }
+
+/* wordmark emtelco — SIEMPRE minúscula */
+.wm { font-family: var(--font-sans); font-weight: 800; letter-spacing: -0.04em; text-transform: lowercase; }
+
+/* viñetas */
+.dot { width: 9px; height: 9px; border-radius: 999px; background: var(--accent-cyan); display: inline-block; flex: none; }
+
+/* ───── tarjetas ───── */
+.card-light { background: #fff; border: 1px solid var(--border-default); border-radius: var(--radius-md); box-shadow: var(--shadow-card); }
+.card-navy  { background: var(--brand-navy); border-radius: var(--radius-md); box-shadow: var(--shadow-hero); }
+.card-day   { background: var(--surface-tint-blue); border-left: 4px solid var(--accent-cyan); border-radius: var(--radius-md); padding: 1.75rem; box-shadow: var(--shadow-card); }
+.card-step  { background: #fff; border: 1px solid var(--border-default); border-radius: var(--radius-md); overflow: hidden; display: flex; flex-direction: column; box-shadow: var(--shadow-card); }
+.pillar     { background: #fff; border: 1px solid var(--border-default); border-radius: var(--radius-md); padding: 1.1rem 0.9rem; text-align: center; box-shadow: var(--shadow-card); }
+.topbar     { height: 5px; background: var(--accent-cyan); }
+
+/* glass card sobre navy/foto */
+.glass { background: rgba(113,127,200,0.30); backdrop-filter: blur(26px); -webkit-backdrop-filter: blur(26px); border-radius: var(--radius-md); color: #fff; }
+
+/* chip de icono con categoría rotativa (tint bg + color de categoría) */
+.cat-chip { width: 56px; height: 56px; border-radius: 999px; display: flex; align-items: center; justify-content: center; }
+.cat-1 { background: var(--tint-cyan);   color: var(--cat-1); }
+.cat-2 { background: var(--tint-mint);   color: var(--cat-2); }
+.cat-3 { background: var(--tint-purple); color: var(--cat-3); }
+.cat-4 { background: var(--tint-yellow); color: #B8B400; }
+.cat-5 { background: var(--tint-royal);  color: var(--cat-5); }
+/* anchor navy chip */
+.cat-navy { background: var(--surface-tint-blue); color: var(--brand-navy); }
+/* sobre navy: chips translúcidos */
+.chip-on-navy { width: 52px; height: 52px; border-radius: 999px; display:flex; align-items:center; justify-content:center; background: rgba(255,255,255,0.08); }
+
+/* ───── motivos de marca ───── */
+.big-e { font-family: var(--font-sans); font-weight: 800; text-transform: lowercase; line-height: 0.7; user-select: none; pointer-events: none; }
+.heart { display: inline-block; }
+
+/* ───── flowchart (lámina 4) ───── */
+.t-zone { fill: #7FD4F5; font-size: 12px; font-weight: 600; }
+.t-h { fill: #ffffff; font-size: 13.5px; font-weight: 700; }
+.t-s { fill: #B8C2E8; font-size: 11px; font-weight: 500; }
+.t-lbl { font-size: 11.5px; font-weight: 600; opacity: 0; transition: opacity .4s ease .25s; }
+.t-lbl.on { opacity: 1; }
+.c-cyan { fill: var(--accent-cyan); } .c-mint { fill: var(--accent-mint); } .c-purple { fill: var(--accent-purple); } .c-royal { fill: var(--brand-royal); } .c-yellow { fill: #C9CA3A; }
+
+.node { opacity: 0; transform: scale(.8); transform-box: fill-box; transform-origin: center; transition: opacity .45s ease, transform .5s cubic-bezier(.34,1.56,.64,1); }
+.node.on { opacity: 1; transform: scale(1); }
+.node rect, .node polygon { stroke-width: 1.8; }
+/* fondo navy de los nodos, contorno por categoría */
+.n-doc  rect { fill:#0A2596; stroke:#717FC8; }
+.n-spec rect { fill:#072a63; stroke:var(--accent-cyan); }
+.n-plan rect { fill:#241346; stroke:var(--accent-purple); }
+.n-code rect { fill:#0a1f7a; stroke:var(--brand-royal); }
+.n-test rect { fill:#072a63; stroke:var(--accent-cyan); }
+.n-gate polygon { fill:#2a2a10; stroke:#C9CA3A; }
+.n-esc  rect { fill:#241346; stroke:var(--accent-purple); }
+.n-noti rect { fill:#0a2e1a; stroke:var(--accent-mint); }
+
+.zone { opacity: 0; transition: opacity .6s ease; }
+.zone.on { opacity: 1; }
+.zone-box { fill: rgba(11,187,239,.04); stroke:var(--accent-cyan); stroke-width:1.6; stroke-dasharray:7 6; }
+
+.edge { fill: none; stroke-width: 2; opacity: 0; stroke-dasharray: 1; transition: stroke-dashoffset .6s ease, opacity .35s ease; }
+.edge.on { opacity: 1; }
+.e-cyan { stroke:var(--accent-cyan); } .e-mint { stroke:var(--accent-mint); } .e-purple { stroke:var(--accent-purple); } .e-royal { stroke:var(--brand-royal); }
+.edge.dashed { stroke-dasharray: .025; }
+
+.cap-enter-active, .cap-leave-active { transition: all .35s ease; position: absolute; }
+.cap-enter-from { opacity: 0; transform: translateY(8px); }
+.cap-leave-to   { opacity: 0; transform: translateY(-8px); }

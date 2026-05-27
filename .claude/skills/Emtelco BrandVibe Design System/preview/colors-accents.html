@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Colors — Accents</title>
+<link rel="stylesheet" href="../colors_and_type.css">
+<style>
+  body { margin:0; padding:24px; background: var(--surface-1); }
+  .grid { display:grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .swatch { padding: 16px 18px; border-radius: var(--radius-md); height: 110px; display:flex; flex-direction:column; justify-content:space-between; font-family: var(--font-sans); }
+  .name { font-weight: 700; font-size: 14px; }
+  .meta { font-weight: 500; font-size: 12px; opacity:.85; }
+  .hex { font-family: var(--font-system); font-weight: 500; font-size: 13px; opacity:.85; letter-spacing: 0.02em; }
+  .on-dark { color: #fff; }
+  .on-light { color: var(--brand-navy); }
+</style>
+</head>
+<body>
+  <div class="grid">
+    <div class="swatch on-dark" style="background:#0BBBEF">
+      <div class="name">Cyan</div>
+      <div>
+        <div class="hex">#0BBBEF</div>
+        <div class="meta">--accent-cyan</div>
+      </div>
+    </div>
+    <div class="swatch on-dark" style="background:#33B1E7">
+      <div class="name">Cyan Soft</div>
+      <div>
+        <div class="hex">#33B1E7</div>
+        <div class="meta">--accent-cyan-soft</div>
+      </div>
+    </div>
+    <div class="swatch on-dark" style="background:#1DCD5D">
+      <div class="name">Mint</div>
+      <div>
+        <div class="hex">#1DCD5D</div>
+        <div class="meta">--accent-mint · success</div>
+      </div>
+    </div>
+    <div class="swatch on-dark" style="background:#A259FE">
+      <div class="name">Purple</div>
+      <div>
+        <div class="hex">#A259FE</div>
+        <div class="meta">--accent-purple</div>
+      </div>
+    </div>
+    <div class="swatch on-light" style="background:#EAEB91">
+      <div class="name">Yellow Tint</div>
+      <div>
+        <div class="hex">#EAEB91</div>
+        <div class="meta">--accent-yellow</div>
+      </div>
+    </div>
+    <div class="swatch on-light" style="background:#E7F8FF; border:1px solid var(--border-default)">
+      <div class="name">Cyan Tint</div>
+      <div>
+        <div class="hex">#E7F8FF</div>
+        <div class="meta">--accent-cyan-tint</div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

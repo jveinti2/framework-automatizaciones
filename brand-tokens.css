@@ -1,0 +1,232 @@
+/* =========================================================
+   Emtelco BrandVibe — Design Tokens
+   Import: <link rel="stylesheet" href="colors_and_type.css">
+   Then use the CSS variables and semantic classes below.
+   ========================================================= */
+
+/* --- Webfonts ------------------------------------------------------- */
+/* Montserrat (primary), Roboto (system/dense UI), Poppins (numerals) */
+@import url("https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Roboto:wght@400;500;700&family=Poppins:wght@400;600;700&display=swap");
+
+/* Font Awesome 6 Free — substitute for FA 6 Pro used in production.
+   For production, swap to the emtelco Pro Kit URL. */
+@import url("https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css");
+
+/* =========================================================
+   TOKENS
+   ========================================================= */
+:root {
+  /* ---- Brand blues ---- */
+  --brand-navy: #001A7B;            /* primary brand */
+  --brand-navy-hover: #002FB7;
+  --brand-royal: #002FB7;
+  --brand-tonal: #717FC8;           /* mid-indigo for tints over photos */
+
+  /* ---- Accents ---- */
+  --accent-cyan: #0BBBEF;           /* hot cyan accent */
+  --accent-cyan-soft: #33B1E7;
+  --accent-cyan-tint: #E7F8FF;      /* very light cyan bg */
+  --accent-mint: #1DCD5D;           /* success / live */
+  --accent-purple: #A259FE;         /* tertiary highlight */
+  --accent-yellow: #EAEB91;         /* tinted button bg */
+  --accent-blue-tint: #D3D8FA;      /* tinted active button */
+
+  /* ---- Text ---- */
+  --text-primary: #001A7B;          /* headings */
+  --text-body: #677489;             /* slate body copy */
+  --text-muted: #9C9C9C;            /* captions / disabled */
+  --text-on-navy: #FFFFFF;
+  --text-link: #002FB7;
+  --text-link-hover: #0BBBEF;
+
+  /* ---- Surfaces ---- */
+  --surface-1: #FFFFFF;
+  --surface-2: #F5F7FA;             /* off-white app bg */
+  --surface-tint-blue: #F0F3FF;     /* indigo-tinted card bg */
+  --surface-tint-blue-2: #EEF0FD;
+  --surface-tint-cyan: #EFF9FC;
+  --surface-tint-cool: #F4FDFE;
+  --surface-tint-soft: #F1F2F8;
+  --surface-navy: #001A7B;          /* dark hero */
+  --surface-navy-deep: #000C49;     /* deepest navy variant */
+
+  /* ---- Category palette (rotativa) ----
+     Use these to break monotony. Distribute across:
+     - metric cards (each KPI a different category)
+     - icon chips (rotate, don't all-navy)
+     - charts (chart-1..5 below mirrors this)
+     - section dividers / tinted blocks
+     The order is the recommended priority. */
+  --cat-1: #0BBBEF;                 /* cyan       — interactivity, "live" */
+  --cat-2: #1DCD5D;                 /* mint       — positive, growth */
+  --cat-3: #A259FE;                 /* purple     — premium, insight */
+  --cat-4: #EAEB91;                 /* yellow     — energy, attention (use sparingly) */
+  --cat-5: #002FB7;                 /* royal      — secondary brand */
+
+  /* Surface tints — soft category washes for blocks/sections.
+     Use as bg-only; never as text color. */
+  --tint-cyan: #E7F8FF;
+  --tint-mint: #E5FAEC;
+  --tint-purple: #F2E9FF;
+  --tint-yellow: #FCFCE2;
+  --tint-royal: #E8ECFB;
+
+  /* ---- Borders ---- */
+  --border-subtle: rgba(156, 156, 156, 0.4);
+  --border-default: #E4E7F3;
+  --border-strong: #717FC8;
+  --border-navy: #001A7B;
+
+  /* ---- Shadows ---- */
+  --shadow-card: 0px 9.546px 19.093px 0px rgba(15, 25, 40, 0.04);
+  --shadow-toast: 0px 1px 8px 1px rgba(0, 0, 0, 0.08);
+  --shadow-hero: 2.054px 4.108px 14px 0px rgba(0, 0, 0, 0.16);
+  --shadow-press: 0px 3px 4px 0px rgba(0, 0, 0, 0.1);
+  --shadow-focus: 0 0 0 4px rgba(11, 187, 239, 0.3);
+
+  /* ---- Radii ---- */
+  --radius-xs: 4px;
+  --radius-sm: 8px;        /* buttons */
+  --radius-md: 10px;       /* cards */
+  --radius-lg: 12px;       /* hero blocks */
+  --radius-xl: 20px;
+  --radius-pill: 999px;
+
+  /* ---- Spacing (8px grid) ---- */
+  --space-0: 0;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --space-9: 96px;
+
+  /* ---- Type ---- */
+  --font-sans: "Montserrat", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-system: "Roboto", system-ui, -apple-system, sans-serif;
+  --font-numeric: "Poppins", "Montserrat", sans-serif;
+
+  --fs-display-xl: 64px;
+  --fs-display: 48px;
+  --fs-h1: 36px;
+  --fs-h2: 26px;
+  --fs-h3: 20px;
+  --fs-body-lg: 18px;
+  --fs-body: 16px;
+  --fs-body-sm: 14px;
+  --fs-caption: 12px;
+
+  --lh-display-xl: 72px;
+  --lh-display: 56px;
+  --lh-h1: 44px;
+  --lh-h2: 32px;
+  --lh-h3: 28px;
+  --lh-body-lg: 28px;
+  --lh-body: 24px;
+  --lh-body-sm: 20px;
+  --lh-caption: 16px;
+
+  /* ---- Motion ---- */
+  --ease-brand: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --dur-fast: 150ms;
+  --dur-base: 200ms;
+  --dur-slow: 300ms;
+}
+
+/* =========================================================
+   BASE
+   ========================================================= */
+html, body {
+  font-family: var(--font-sans);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  color: var(--text-body);
+  background: var(--surface-1);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* =========================================================
+   SEMANTIC TYPE CLASSES
+   ========================================================= */
+.t-display-xl {
+  font: 800 var(--fs-display-xl)/var(--lh-display-xl) var(--font-sans);
+  color: var(--text-primary);
+  letter-spacing: -0.02em;
+}
+.t-display {
+  font: 700 var(--fs-display)/var(--lh-display) var(--font-sans);
+  color: var(--text-primary);
+  letter-spacing: -0.015em;
+}
+.t-h1 {
+  font: 700 var(--fs-h1)/var(--lh-h1) var(--font-sans);
+  color: var(--text-primary);
+  letter-spacing: -0.01em;
+}
+.t-h2 {
+  font: 700 var(--fs-h2)/var(--lh-h2) var(--font-sans);
+  color: var(--text-primary);
+}
+.t-h3 {
+  font: 600 var(--fs-h3)/var(--lh-h3) var(--font-sans);
+  color: var(--text-primary);
+}
+.t-body-lg {
+  font: 400 var(--fs-body-lg)/var(--lh-body-lg) var(--font-sans);
+  color: var(--text-body);
+}
+.t-body {
+  font: 400 var(--fs-body)/var(--lh-body) var(--font-sans);
+  color: var(--text-body);
+}
+.t-body-sm {
+  font: 500 var(--fs-body-sm)/var(--lh-body-sm) var(--font-sans);
+  color: var(--text-body);
+}
+.t-caption {
+  font: 500 var(--fs-caption)/var(--lh-caption) var(--font-sans);
+  color: var(--text-muted);
+}
+.t-eyebrow {
+  font: 600 var(--fs-caption)/var(--lh-caption) var(--font-sans);
+  color: var(--accent-cyan);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.t-button {
+  font: 600 var(--fs-body-sm)/var(--lh-body-sm) var(--font-sans);
+  letter-spacing: 0.01em;
+}
+
+/* =========================================================
+   COMMON UTILITIES
+   ========================================================= */
+.surface-tint-blue { background: var(--surface-tint-blue); }
+.surface-tint-cyan { background: var(--surface-tint-cyan); }
+.surface-navy { background: var(--surface-navy); color: var(--text-on-navy); }
+
+.card {
+  background: var(--surface-1);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card);
+}
+
+.glass-card {
+  background: rgba(113, 127, 200, 0.30);
+  backdrop-filter: blur(26px);
+  -webkit-backdrop-filter: blur(26px);
+  border-radius: var(--radius-md);
+  color: var(--text-on-navy);
+}
+
+/* Wordmark — emtelco is ALWAYS lowercase */
+.wordmark {
+  font: 800 var(--fs-h1)/1 var(--font-sans);
+  color: var(--brand-navy);
+  letter-spacing: -0.04em;
+  text-transform: lowercase;
+}

@@ -1,0 +1,148 @@
+/* =========================================================
+   Emtelco × shadcn/ui — typography hierarchy
+   ---------------------------------------------------------
+   These are the type rules emtelco wants enforced ON TOP of
+   shadcn's component primitives. Apply via @apply or direct
+   className usage — they don't change any shadcn component's
+   structure, only the size/weight rhythm of marketing-style
+   pages and content surfaces.
+   ========================================================= */
+@layer components {
+  /* ---- Display + Headings ----
+     - Display = marketing landing, hero, big stat numbers
+     - h1..h4   = in-product page titles, section headers
+     Body uses GeistSans (default). Headings use Montserrat. */
+
+  .text-display-xl {
+    font-family: var(--font-display);
+    font-size: 4rem;        /* 64 */
+    line-height: 1.1;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+  .text-display {
+    font-family: var(--font-display);
+    font-size: 3rem;        /* 48 */
+    line-height: 1.15;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+  }
+  .text-h1 {
+    font-family: var(--font-display);
+    font-size: 2.25rem;     /* 36 */
+    line-height: 1.2;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+  .text-h2 {
+    font-family: var(--font-display);
+    font-size: 1.625rem;    /* 26 */
+    line-height: 1.25;
+    font-weight: 700;
+  }
+  .text-h3 {
+    font-family: var(--font-display);
+    font-size: 1.25rem;     /* 20 */
+    line-height: 1.4;
+    font-weight: 600;
+  }
+
+  /* ---- Body / supporting ----
+     Body copy stays in GeistSans for legibility in dense UI. */
+  .text-body-lg {
+    font-size: 1.125rem;    /* 18 */
+    line-height: 1.55;
+    color: var(--muted-foreground);
+  }
+  .text-body {
+    font-size: 1rem;        /* 16 */
+    line-height: 1.5;
+    color: var(--muted-foreground);
+  }
+  .text-body-sm {
+    font-size: 0.875rem;    /* 14 */
+    line-height: 1.45;
+    font-weight: 500;
+    color: var(--muted-foreground);
+  }
+  .text-caption {
+    font-size: 0.75rem;     /* 12 */
+    line-height: 1.35;
+    font-weight: 500;
+    color: var(--muted-foreground);
+  }
+
+  /* ---- Eyebrow ----
+     Tiny tag-style label above section titles.
+     Brand pattern: cyan, uppercase, letter-spaced. */
+  .text-eyebrow {
+    font-size: 0.75rem;
+    line-height: 1;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ring);                /* cyan */
+  }
+}
+
+/* =========================================================
+   COMPONENT TWEAKS — tiny brand-specific touches
+   that DON'T fight shadcn's base
+   ========================================================= */
+@layer components {
+  /* Wordmark: emtelco is ALWAYS lowercase, even in headings */
+  .wordmark {
+    font-family: var(--font-display);
+    font-weight: 800;
+    text-transform: lowercase;
+    letter-spacing: -0.04em;
+  }
+
+  /* Brand-link variant: text-link that uses the cyan hover signal
+     instead of underline-on-hover. Use sparingly; default <a>
+     inside prose can keep shadcn's underline. */
+  .link-brand {
+    color: var(--primary);
+    transition: color 150ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .link-brand:hover {
+    color: var(--ring);                /* cyan */
+  }
+
+  /* Glass card — used over photography. Opt-in only. */
+  .card-glass {
+    background: color-mix(in oklab, var(--primary) 18%, transparent);
+    backdrop-filter: blur(26px);
+    -webkit-backdrop-filter: blur(26px);
+    border-radius: var(--radius-lg);
+    color: white;
+  }
+
+  /* ---- Category accents ----
+     Rotate these across metric cards, icon chips, charts, etc.
+     Pattern: a tinted square + the category color for the icon.
+     Use cat-1..5 in order; never reuse the same on adjacent cards. */
+  .cat-chip {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 36px; height: 36px;
+    border-radius: var(--radius-md);
+    flex-shrink: 0;
+  }
+  .cat-1 { color: var(--cat-1); }
+  .cat-2 { color: var(--cat-2); }
+  .cat-3 { color: var(--cat-3); }
+  .cat-4 { color: var(--cat-4); }
+  .cat-5 { color: var(--cat-5); }
+  .cat-chip.cat-1 { background: var(--tint-cyan); }
+  .cat-chip.cat-2 { background: var(--tint-mint); }
+  .cat-chip.cat-3 { background: var(--tint-purple); }
+  .cat-chip.cat-4 { background: var(--tint-yellow); }
+  .cat-chip.cat-5 { background: var(--tint-royal); }
+
+  /* Surface blocks — soft tinted backgrounds for sections. */
+  .surface-cyan   { background: var(--tint-cyan); }
+  .surface-mint   { background: var(--tint-mint); }
+  .surface-purple { background: var(--tint-purple); }
+  .surface-yellow { background: var(--tint-yellow); }
+  .surface-royal  { background: var(--tint-royal); }
+}

@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Colors — Brand Blues</title>
+<link rel="stylesheet" href="../colors_and_type.css">
+<style>
+  body { margin:0; padding:24px; background: var(--surface-1); }
+  .grid { display:grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  .swatch { padding: 16px 18px; border-radius: var(--radius-md); height: 110px; display:flex; flex-direction:column; justify-content:space-between; font-family: var(--font-sans); }
+  .name { font-weight: 700; font-size: 14px; }
+  .meta { font-weight: 500; font-size: 12px; opacity:.85; }
+  .hex { font-family: var(--font-system); font-weight: 500; font-size: 13px; opacity:.85; letter-spacing: 0.02em; }
+  .on-dark { color: #fff; }
+  .on-light { color: var(--brand-navy); }
+</style>
+</head>
+<body>
+  <div class="grid">
+    <div class="swatch on-dark" style="background:#001A7B">
+      <div class="name">Brand Navy</div>
+      <div>
+        <div class="hex">#001A7B</div>
+        <div class="meta">--brand-navy · primary</div>
+      </div>
+    </div>
+    <div class="swatch on-dark" style="background:#002FB7">
+      <div class="name">Royal Blue</div>
+      <div>
+        <div class="hex">#002FB7</div>
+        <div class="meta">--brand-royal · hover/links</div>
+      </div>
+    </div>
+    <div class="swatch on-dark" style="background:#717FC8">
+      <div class="name">Mid Indigo</div>
+      <div>
+        <div class="hex">#717FC8</div>
+        <div class="meta">--brand-tonal · glass tint</div>
+      </div>
+    </div>
+    <div class="swatch on-light" style="background:#D3D8FA">
+      <div class="name">Tint Blue</div>
+      <div>
+        <div class="hex">#D3D8FA</div>
+        <div class="meta">--accent-blue-tint · pressed</div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

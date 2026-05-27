@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Colors — Neutrals & Surfaces</title>
+<link rel="stylesheet" href="../colors_and_type.css">
+<style>
+  body { margin:0; padding:24px; background: var(--surface-1); }
+  .grid { display:grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+  .swatch { padding: 14px; border-radius: var(--radius-md); height: 110px; display:flex; flex-direction:column; justify-content:space-between; font-family: var(--font-sans); }
+  .name { font-weight: 700; font-size: 13px; color: var(--brand-navy); }
+  .meta { font-weight: 500; font-size: 11px; color: var(--text-body); }
+  .hex { font-family: var(--font-system); font-weight: 500; font-size: 12px; color: var(--text-body); letter-spacing: 0.02em; }
+  .bordered { border:1px solid var(--border-default); }
+</style>
+</head>
+<body>
+  <div class="grid">
+    <div class="swatch bordered" style="background:#FFFFFF">
+      <div class="name">Surface 1</div>
+      <div><div class="hex">#FFFFFF</div><div class="meta">card / page</div></div>
+    </div>
+    <div class="swatch" style="background:#F5F7FA">
+      <div class="name">Surface 2</div>
+      <div><div class="hex">#F5F7FA</div><div class="meta">app bg</div></div>
+    </div>
+    <div class="swatch" style="background:#F0F3FF">
+      <div class="name">Tint Blue</div>
+      <div><div class="hex">#F0F3FF</div><div class="meta">section bg</div></div>
+    </div>
+    <div class="swatch" style="background:#EFF9FC">
+      <div class="name">Tint Cyan</div>
+      <div><div class="hex">#EFF9FC</div><div class="meta">callout</div></div>
+    </div>
+    <div class="swatch" style="background:#677489; color:#fff">
+      <div class="name" style="color:#fff">Body</div>
+      <div><div class="hex" style="color:#fff">#677489</div><div class="meta" style="color:#fff">--text-body</div></div>
+    </div>
+    <div class="swatch" style="background:#9C9C9C; color:#fff">
+      <div class="name" style="color:#fff">Muted</div>
+      <div><div class="hex" style="color:#fff">#9C9C9C</div><div class="meta" style="color:#fff">--text-muted</div></div>
+    </div>
+    <div class="swatch bordered" style="background:#E4E7F3">
+      <div class="name">Border</div>
+      <div><div class="hex">#E4E7F3</div><div class="meta">--border-default</div></div>
+    </div>
+    <div class="swatch" style="background:#000C49; color:#fff">
+      <div class="name" style="color:#fff">Navy Deep</div>
+      <div><div class="hex" style="color:#fff">#000C49</div><div class="meta" style="color:#fff">hero deepest</div></div>
+    </div>
+  </div>
+</body>
+</html>

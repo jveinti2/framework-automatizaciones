@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Shadows</title>
+<link rel="stylesheet" href="../colors_and_type.css">
+<style>
+  body { margin:0; padding:32px 24px; background: var(--surface-2); font-family: var(--font-sans); }
+  .row { display:flex; gap:24px; align-items:flex-start; }
+  .item { flex:1; text-align:center; }
+  .box { background: #fff; border-radius: var(--radius-md); height: 80px; margin-bottom: 12px; }
+  .lbl { font: 600 12px/1.4 var(--font-sans); color: var(--brand-navy); }
+  .meta { font: 500 11px/1.4 var(--font-system); color: var(--text-muted); }
+  .sh-card { box-shadow: var(--shadow-card); }
+  .sh-toast { box-shadow: var(--shadow-toast); }
+  .sh-hero { box-shadow: var(--shadow-hero); }
+  .sh-press { box-shadow: var(--shadow-press); }
+</style>
+</head>
+<body>
+  <div class="row">
+    <div class="item"><div class="box sh-card"></div><div class="lbl">Card</div><div class="meta">9.5/19 · 4%</div></div>
+    <div class="item"><div class="box sh-toast"></div><div class="lbl">Toast</div><div class="meta">1/8 · 8%</div></div>
+    <div class="item"><div class="box sh-hero"></div><div class="lbl">Hero</div><div class="meta">2/14 · 16%</div></div>
+    <div class="item"><div class="box sh-press"></div><div class="lbl">Press</div><div class="meta">0/3/4 · 10%</div></div>
+  </div>
+</body>
+</html>

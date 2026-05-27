@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Spacing & Radii</title>
+<link rel="stylesheet" href="../colors_and_type.css">
+<style>
+  body { margin:0; padding:20px; background: var(--surface-1); font-family: var(--font-sans); }
+  .group { margin-bottom: 14px; }
+  .group h4 { margin: 0 0 8px; font-size: 12px; font-weight:600; color: var(--text-body); text-transform: uppercase; letter-spacing:.06em; }
+  .row { display:flex; align-items:center; gap:10px; }
+  .bar { background: var(--brand-navy); height: 16px; border-radius: 4px; }
+  .lbl { font: 500 11px/1.4 var(--font-system); color: var(--text-muted); width: 40px; text-align: right; }
+  .radii { display:flex; gap:12px; align-items:flex-end; }
+  .radius-box { background: var(--accent-cyan-tint); border: 1.5px solid var(--accent-cyan); width: 76px; height: 56px; display:flex; align-items:flex-end; justify-content:center; padding: 6px; font: 500 11px/1.2 var(--font-system); color: var(--brand-navy); }
+</style>
+</head>
+<body>
+  <div class="group">
+    <h4>Spacing — 8px grid</h4>
+    <div class="row"><span class="lbl">4</span><div class="bar" style="width:4px"></div></div>
+    <div class="row"><span class="lbl">8</span><div class="bar" style="width:8px"></div></div>
+    <div class="row"><span class="lbl">12</span><div class="bar" style="width:12px"></div></div>
+    <div class="row"><span class="lbl">16</span><div class="bar" style="width:16px"></div></div>
+    <div class="row"><span class="lbl">24</span><div class="bar" style="width:24px"></div></div>
+    <div class="row"><span class="lbl">32</span><div class="bar" style="width:32px"></div></div>
+    <div class="row"><span class="lbl">48</span><div class="bar" style="width:48px"></div></div>
+    <div class="row"><span class="lbl">64</span><div class="bar" style="width:64px"></div></div>
+  </div>
+  <div class="group">
+    <h4>Radii</h4>
+    <div class="radii">
+      <div class="radius-box" style="border-radius:4px">4 · xs</div>
+      <div class="radius-box" style="border-radius:8px">8 · sm btn</div>
+      <div class="radius-box" style="border-radius:10px">10 · md card</div>
+      <div class="radius-box" style="border-radius:12px">12 · lg hero</div>
+      <div class="radius-box" style="border-radius:999px; width:120px">pill</div>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Components — Buttons</title>
+<link rel="stylesheet" href="../colors_and_type.css">
+<style>
+  body { margin:0; padding:24px; background: var(--surface-1); font-family: var(--font-sans); }
+  .row { display:flex; gap:14px; align-items:center; flex-wrap:wrap; margin-bottom: 18px; }
+  .row:last-child { margin-bottom: 0; }
+  .lbl { width: 90px; font: 500 11px/1.4 var(--font-system); color: var(--text-muted); flex-shrink:0; }
+  .btn {
+    font: 600 14px/20px var(--font-sans);
+    border-radius: var(--radius-sm);
+    padding: 10px 20px;
+    border: 1px solid transparent;
+    cursor: pointer;
+    transition: all 150ms var(--ease-brand);
+    display: inline-flex; align-items: center; gap: 8px;
+  }
+  .btn-filled { background: var(--brand-navy); color: #fff; }
+  .btn-filled:hover { background: var(--brand-royal); }
+  .btn-filled-hover { background: var(--brand-royal); color:#fff; }
+  .btn-outline { background: #fff; color: var(--brand-navy); border-color: var(--brand-navy); }
+  .btn-outline-hover { background: var(--surface-tint-blue); color: var(--brand-navy); border-color: var(--brand-navy); }
+  .btn-outline-active { background: var(--accent-blue-tint); color: var(--brand-navy); border:1.5px solid var(--brand-navy); box-shadow: var(--shadow-press); }
+  .btn-tinted { background: var(--accent-yellow); color: #3048B1; }
+  .btn-text { background: transparent; color: var(--brand-navy); padding: 10px 12px; }
+  .btn-text:hover { color: var(--accent-cyan); }
+  .btn-disabled { background: var(--brand-navy); color:#fff; opacity: .4; cursor: not-allowed; }
+  .btn-sm { padding: 6px 14px; font-size: 12px; }
+  .btn-lg { padding: 14px 28px; font-size: 16px; }
+</style>
+</head>
+<body>
+  <div class="row">
+    <span class="lbl">Filled</span>
+    <button class="btn btn-filled">Conocer más</button>
+    <button class="btn btn-filled-hover">Conocer más</button>
+    <button class="btn btn-disabled">Conocer más</button>
+  </div>
+  <div class="row">
+    <span class="lbl">Outline</span>
+    <button class="btn btn-outline">Explorar <i class="fa-solid fa-arrow-right"></i></button>
+    <button class="btn btn-outline-hover">Explorar <i class="fa-solid fa-arrow-right"></i></button>
+    <button class="btn btn-outline-active">Explorar <i class="fa-solid fa-arrow-right"></i></button>
+  </div>
+  <div class="row">
+    <span class="lbl">Tinted</span>
+    <button class="btn btn-tinted">Descargar <i class="fa-solid fa-download"></i></button>
+    <button class="btn btn-text">Más opciones <i class="fa-solid fa-chevron-down"></i></button>
+  </div>
+  <div class="row">
+    <span class="lbl">Sizes</span>
+    <button class="btn btn-filled btn-sm">Small</button>
+    <button class="btn btn-filled">Medium</button>
+    <button class="btn btn-filled btn-lg">Large</button>
+  </div>
+</body>
+</html>

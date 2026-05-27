@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Type — Display</title>
+<link rel="stylesheet" href="../colors_and_type.css">
+<style>
+  body { margin:0; padding:24px; background: var(--surface-1); font-family: var(--font-sans); }
+  .row { display:flex; align-items:baseline; gap: 24px; padding: 14px 0; border-bottom: 1px solid var(--border-default); }
+  .row:last-child { border-bottom:none; }
+  .meta { width: 180px; font: 500 11px/1.4 var(--font-system); color: var(--text-muted); flex-shrink: 0; }
+  .meta b { display:block; color: var(--text-body); font-weight: 600; font-size: 12px; margin-bottom: 2px; }
+  .sample { color: var(--brand-navy); }
+</style>
+</head>
+<body>
+  <div class="row">
+    <div class="meta"><b>Display XL</b>Montserrat 800 · 64/72</div>
+    <div class="sample" style="font: 800 64px/1 var(--font-sans); letter-spacing: -0.02em;">enamoramos</div>
+  </div>
+  <div class="row">
+    <div class="meta"><b>Display</b>Montserrat 700 · 48/56</div>
+    <div class="sample" style="font: 700 48px/1 var(--font-sans); letter-spacing: -0.015em;">Identidad Visual</div>
+  </div>
+  <div class="row">
+    <div class="meta"><b>H1 / Hero</b>Montserrat 700 · 36/44</div>
+    <div class="sample" style="font: 700 36px/1.1 var(--font-sans);">Creando experiencias digitales</div>
+  </div>
+</body>
+</html>

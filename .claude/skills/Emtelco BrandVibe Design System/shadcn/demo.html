@@ -1,0 +1,770 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Emtelco × shadcn — preview</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<style>
+/* =========================================================
+   Tokens — same OKLCH values as globals.css, inlined for the
+   static demo so it doesn't need a Tailwind build.
+   ========================================================= */
+:root {
+  --radius: 0.5rem;
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.273 0.169 269);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.273 0.169 269);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.273 0.169 269);
+  --primary: oklch(0.273 0.169 269);
+  --primary-foreground: oklch(0.985 0 0);
+  --secondary: oklch(0.965 0.014 269);
+  --secondary-foreground: oklch(0.273 0.169 269);
+  --muted: oklch(0.972 0.005 256);
+  --muted-foreground: oklch(0.547 0.034 256);
+  --accent: oklch(0.961 0.034 230);
+  --accent-foreground: oklch(0.380 0.211 268);
+  --destructive: oklch(0.577 0.245 27.325);
+  --destructive-foreground: oklch(0.985 0 0);
+  --border: oklch(0.91 0.005 256);
+  --input: oklch(0.91 0.005 256);
+  --ring: oklch(0.730 0.151 230);
+  --chart-1: oklch(0.273 0.169 269);
+  --chart-2: oklch(0.730 0.151 230);
+  --chart-3: oklch(0.745 0.197 145);
+  --chart-4: oklch(0.380 0.211 268);
+  --chart-5: oklch(0.640 0.218 305);
+
+  --cat-1: oklch(0.730 0.151 230);
+  --cat-2: oklch(0.745 0.197 145);
+  --cat-3: oklch(0.640 0.218 305);
+  --cat-4: oklch(0.875 0.110 95);
+  --cat-5: oklch(0.380 0.211 268);
+  --tint-cyan:   oklch(0.961 0.034 230);
+  --tint-mint:   oklch(0.962 0.045 145);
+  --tint-purple: oklch(0.961 0.034 305);
+  --tint-yellow: oklch(0.978 0.030 95);
+  --tint-royal:  oklch(0.961 0.025 269);
+
+  --font-sans: "Geist", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Montserrat", "Geist", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+.dark {
+  --background: oklch(0.180 0.130 269);
+  --foreground: oklch(0.985 0 0);
+  --card: oklch(0.220 0.150 269);
+  --card-foreground: oklch(0.985 0 0);
+  --popover: oklch(0.220 0.150 269);
+  --popover-foreground: oklch(0.985 0 0);
+  --primary: oklch(0.730 0.151 230);
+  --primary-foreground: oklch(0.180 0.130 269);
+  --secondary: oklch(0.275 0.130 269);
+  --secondary-foreground: oklch(0.985 0 0);
+  --muted: oklch(0.275 0.130 269);
+  --muted-foreground: oklch(0.760 0.030 256);
+  --accent: oklch(0.330 0.130 245);
+  --accent-foreground: oklch(0.985 0 0);
+  --destructive: oklch(0.704 0.191 22.216);
+  --destructive-foreground: oklch(0.985 0 0);
+  --border: oklch(1 0 0 / 12%);
+  --input: oklch(1 0 0 / 18%);
+  --ring: oklch(0.730 0.151 230);
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  transition: background 200ms, color 200ms;
+}
+h1,h2,h3,h4 { font-family: var(--font-display); margin: 0; letter-spacing: -0.01em; color: var(--foreground); }
+
+/* =========================================================
+   Page chrome
+   ========================================================= */
+.page { max-width: 1200px; margin: 0 auto; padding: 56px 40px 96px; }
+.topbar {
+  display: flex; align-items: center; gap: 16px;
+  padding: 16px 40px;
+  border-bottom: 1px solid var(--border);
+  background: var(--background);
+  position: sticky; top: 0; z-index: 10;
+}
+.topbar .wordmark {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 22px;
+  letter-spacing: -0.04em;
+  color: var(--primary);
+  text-transform: lowercase;
+}
+.dark .topbar .wordmark { color: oklch(0.985 0 0); }
+.topbar .pill {
+  font-size: 11px; font-weight: 600;
+  letter-spacing: 0.08em; text-transform: uppercase;
+  padding: 4px 10px; border-radius: 999px;
+  background: var(--accent); color: var(--accent-foreground);
+}
+.topbar .spacer { flex: 1; }
+
+.intro h1 { font-size: 40px; line-height: 1.1; font-weight: 700; letter-spacing: -0.015em; }
+.intro p { color: var(--muted-foreground); font-size: 16px; max-width: 64ch; margin-top: 12px; }
+
+.section { margin-top: 64px; }
+.section-h {
+  display: flex; align-items: baseline; justify-content: space-between;
+  margin-bottom: 24px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border);
+}
+.section-h h2 { font-size: 22px; font-weight: 700; }
+.section-h .eyebrow {
+  font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--ring);
+}
+
+.grid { display: grid; gap: 24px; }
+.grid.cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.grid.cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+
+/* =========================================================
+   shadcn Button (replica visuals)
+   ========================================================= */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  height: 36px; padding: 0 16px;
+  border-radius: var(--radius-md);
+  font-family: inherit; font-size: 14px; font-weight: 500; line-height: 1;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: background 150ms cubic-bezier(.2,.8,.2,1), color 150ms, border-color 150ms, box-shadow 150ms;
+  white-space: nowrap; user-select: none;
+}
+.btn:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+.btn-default { background: var(--primary); color: var(--primary-foreground); }
+.btn-default:hover { background: color-mix(in oklab, var(--primary) 90%, white 10%); }
+.dark .btn-default:hover { background: color-mix(in oklab, var(--primary) 88%, black 12%); }
+.btn-secondary { background: var(--secondary); color: var(--secondary-foreground); }
+.btn-secondary:hover { background: color-mix(in oklab, var(--secondary) 80%, var(--primary) 8%); }
+.btn-outline { background: transparent; color: var(--foreground); border-color: var(--border); }
+.btn-outline:hover { background: var(--accent); color: var(--accent-foreground); border-color: var(--border); }
+.btn-ghost { background: transparent; color: var(--foreground); }
+.btn-ghost:hover { background: var(--accent); color: var(--accent-foreground); }
+.btn-link { background: transparent; color: var(--primary); height: auto; padding: 0; }
+.btn-link:hover { color: var(--ring); }
+.btn-destructive { background: var(--destructive); color: var(--destructive-foreground); }
+.btn-destructive:hover { background: color-mix(in oklab, var(--destructive) 90%, black 10%); }
+.btn-sm { height: 32px; padding: 0 12px; font-size: 13px; border-radius: var(--radius-sm); }
+.btn-lg { height: 40px; padding: 0 20px; font-size: 15px; }
+.btn-icon { width: 36px; padding: 0; }
+.btn[disabled] { opacity: 0.5; pointer-events: none; }
+
+/* =========================================================
+   Input / Textarea / Select
+   ========================================================= */
+.input, .textarea, .select-trigger {
+  height: 36px;
+  width: 100%;
+  background: transparent;
+  border: 1px solid var(--input);
+  border-radius: var(--radius-md);
+  padding: 0 12px;
+  font-family: inherit;
+  font-size: 14px;
+  color: var(--foreground);
+  transition: border-color 150ms, box-shadow 150ms;
+}
+.input::placeholder { color: var(--muted-foreground); opacity: 0.7; }
+.input:focus, .textarea:focus, .select-trigger:focus {
+  outline: none;
+  border-color: var(--ring);
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--ring) 30%, transparent);
+}
+.textarea { height: 84px; padding: 10px 12px; resize: vertical; }
+.label { font-size: 13px; font-weight: 500; color: var(--foreground); display: block; margin-bottom: 6px; }
+.help { font-size: 12px; color: var(--muted-foreground); margin-top: 6px; }
+.field-error .input { border-color: var(--destructive); }
+.field-error .help { color: var(--destructive); }
+.select-trigger {
+  display: inline-flex; align-items: center; justify-content: space-between; gap: 8px;
+  cursor: pointer;
+}
+.select-trigger i { color: var(--muted-foreground); }
+
+/* =========================================================
+   Card
+   ========================================================= */
+.card {
+  background: var(--card);
+  color: var(--card-foreground);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+}
+.card-header { margin-bottom: 12px; }
+.card-title { font-size: 18px; font-weight: 600; font-family: var(--font-display); }
+.card-desc { font-size: 13px; color: var(--muted-foreground); margin-top: 4px; }
+.card-footer { margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--border); display: flex; gap: 8px; justify-content: flex-end; }
+
+/* =========================================================
+   Badge
+   ========================================================= */
+.badge {
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 2px 8px;
+  font-size: 12px; font-weight: 600; line-height: 1.4;
+  border-radius: var(--radius-sm);
+  border: 1px solid transparent;
+}
+.badge-default { background: var(--primary); color: var(--primary-foreground); }
+.badge-secondary { background: var(--secondary); color: var(--secondary-foreground); }
+.badge-outline { background: transparent; color: var(--foreground); border-color: var(--border); }
+.badge-destructive { background: var(--destructive); color: var(--destructive-foreground); }
+.badge-success { background: oklch(0.745 0.197 145 / 0.15); color: oklch(0.55 0.180 145); border: 1px solid oklch(0.745 0.197 145 / 0.4); }
+
+/* =========================================================
+   Switch
+   ========================================================= */
+.switch { position: relative; display: inline-block; width: 36px; height: 20px; }
+.switch input { display: none; }
+.switch-track {
+  position: absolute; inset: 0;
+  background: var(--input);
+  border-radius: 999px;
+  transition: background 150ms;
+}
+.switch-thumb {
+  position: absolute; top: 2px; left: 2px;
+  width: 16px; height: 16px;
+  background: white;
+  border-radius: 50%;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.15);
+  transition: transform 150ms cubic-bezier(.2,.8,.2,1);
+}
+.switch input:checked ~ .switch-track { background: var(--primary); }
+.switch input:checked ~ .switch-thumb { transform: translateX(16px); }
+
+/* =========================================================
+   Checkbox
+   ========================================================= */
+.cb { display: inline-flex; align-items: center; gap: 8px; cursor: pointer; user-select: none; }
+.cb-box {
+  width: 16px; height: 16px;
+  border: 1px solid var(--input);
+  border-radius: 4px;
+  display: inline-flex; align-items: center; justify-content: center;
+  background: var(--background);
+  transition: background 150ms, border-color 150ms;
+}
+.cb input { position: absolute; opacity: 0; pointer-events: none; }
+.cb input:checked ~ .cb-box {
+  background: var(--primary);
+  border-color: var(--primary);
+}
+.cb input:checked ~ .cb-box::after {
+  content: ""; width: 9px; height: 5px;
+  border-left: 2px solid var(--primary-foreground);
+  border-bottom: 2px solid var(--primary-foreground);
+  transform: rotate(-45deg) translate(1px, -1px);
+}
+
+/* =========================================================
+   Tabs
+   ========================================================= */
+.tabs-list {
+  display: inline-flex;
+  background: var(--muted);
+  padding: 4px;
+  border-radius: var(--radius-md);
+  gap: 2px;
+}
+.tab {
+  padding: 6px 14px;
+  font-size: 13px; font-weight: 500;
+  border-radius: var(--radius-sm);
+  color: var(--muted-foreground);
+  cursor: pointer;
+  border: none; background: transparent;
+  transition: background 150ms, color 150ms;
+}
+.tab.active { background: var(--background); color: var(--foreground); box-shadow: 0 1px 2px rgba(0,0,0,0.06); }
+.dark .tab.active { background: var(--card); }
+
+/* =========================================================
+   Dialog (static)
+   ========================================================= */
+.dialog-shell {
+  background: var(--popover);
+  color: var(--popover-foreground);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  box-shadow: 0 16px 48px -12px rgba(0,0,0,0.18);
+  max-width: 420px;
+}
+.dialog-title { font-size: 18px; font-weight: 600; font-family: var(--font-display); }
+.dialog-desc { font-size: 13px; color: var(--muted-foreground); margin-top: 6px; }
+.dialog-footer { margin-top: 20px; display: flex; gap: 8px; justify-content: flex-end; }
+
+/* =========================================================
+   Alert
+   ========================================================= */
+.alert {
+  display: flex; gap: 12px; align-items: flex-start;
+  padding: 14px 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--background);
+}
+.alert i { color: var(--ring); font-size: 16px; padding-top: 2px; }
+.alert-title { font-weight: 600; font-size: 14px; color: var(--foreground); }
+.alert-desc { font-size: 13px; color: var(--muted-foreground); margin-top: 2px; }
+.alert-destructive { border-color: color-mix(in oklab, var(--destructive) 50%, var(--border)); }
+.alert-destructive i { color: var(--destructive); }
+
+/* =========================================================
+   Avatar
+   ========================================================= */
+.avatar { width: 36px; height: 36px; border-radius: 50%; overflow: hidden; background: var(--muted); display: inline-flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 600; color: var(--muted-foreground); }
+.avatar.lg { width: 48px; height: 48px; font-size: 16px; }
+
+/* =========================================================
+   Table
+   ========================================================= */
+.table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.table th { text-align: left; font-weight: 500; color: var(--muted-foreground); padding: 10px 12px; font-size: 13px; border-bottom: 1px solid var(--border); }
+.table td { padding: 12px; border-bottom: 1px solid var(--border); }
+.table tr:hover td { background: var(--muted); }
+
+/* =========================================================
+   Slider
+   ========================================================= */
+.slider { position: relative; height: 4px; background: var(--muted); border-radius: 999px; }
+.slider-track { position: absolute; left: 0; top: 0; height: 4px; background: var(--primary); border-radius: 999px; }
+.slider-thumb {
+  position: absolute; top: -6px;
+  width: 16px; height: 16px;
+  background: var(--background);
+  border: 2px solid var(--primary);
+  border-radius: 50%;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.1);
+}
+
+/* =========================================================
+   Progress
+   ========================================================= */
+.progress { height: 8px; background: var(--muted); border-radius: 999px; overflow: hidden; }
+.progress-bar { height: 100%; background: var(--primary); border-radius: 999px; }
+
+/* =========================================================
+   Theme toggle button
+   ========================================================= */
+.theme-toggle {
+  display: inline-flex; align-items: center; gap: 8px;
+  height: 32px; padding: 0 12px;
+  background: transparent; border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  color: var(--foreground); cursor: pointer;
+  font: inherit; font-size: 13px;
+}
+.theme-toggle:hover { background: var(--accent); color: var(--accent-foreground); }
+
+.cat-chip { display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; border-radius: var(--radius-md); flex-shrink: 0; }
+
+/* Notes / annotations */
+.note {
+  margin-top: 32px;
+  padding: 16px 20px;
+  background: var(--muted);
+  border-left: 3px solid var(--ring);
+  border-radius: var(--radius-md);
+  font-size: 13px;
+  color: var(--muted-foreground);
+  max-width: 720px;
+}
+.note strong { color: var(--foreground); font-weight: 600; }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <span class="wordmark">emtelco</span>
+  <span class="pill">× shadcn/ui</span>
+  <div class="spacer"></div>
+  <button class="theme-toggle" id="themeBtn" type="button">
+    <i class="fa-regular fa-moon"></i>
+    <span id="themeLabel">Dark</span>
+  </button>
+</div>
+
+<div class="page">
+
+  <div class="intro">
+    <h1>shadcn/ui, hablando emtelco.</h1>
+    <p>Misma arquitectura visual de shadcn — radios, sombras, espaciados y proporciones intactos. Solo cambian los tokens de color, la tipografía de display y la regla de jerarquía. El resto es shadcn auténtico.</p>
+  </div>
+
+  <!-- ============ BUTTONS ============ -->
+  <section class="section">
+    <div class="section-h">
+      <h2>Buttons</h2>
+      <span class="eyebrow">Variants · sizes · states</span>
+    </div>
+    <div class="grid cols-2">
+      <div>
+        <label class="label">Variants</label>
+        <div class="row">
+          <button class="btn btn-default">Default</button>
+          <button class="btn btn-secondary">Secondary</button>
+          <button class="btn btn-outline">Outline</button>
+          <button class="btn btn-ghost">Ghost</button>
+          <button class="btn btn-link">Link</button>
+          <button class="btn btn-destructive">Delete</button>
+        </div>
+        <label class="label" style="margin-top:24px;">Sizes</label>
+        <div class="row">
+          <button class="btn btn-default btn-sm">Small</button>
+          <button class="btn btn-default">Default</button>
+          <button class="btn btn-default btn-lg">Large</button>
+          <button class="btn btn-outline btn-icon" aria-label="Settings"><i class="fa-regular fa-gear"></i></button>
+        </div>
+      </div>
+      <div>
+        <label class="label">Con iconos</label>
+        <div class="row">
+          <button class="btn btn-default"><i class="fa-regular fa-paper-plane"></i> Enviar</button>
+          <button class="btn btn-secondary"><i class="fa-regular fa-download"></i> Descargar</button>
+          <button class="btn btn-outline"><i class="fa-regular fa-arrow-right"></i> Conocer más</button>
+        </div>
+        <label class="label" style="margin-top:24px;">Estados</label>
+        <div class="row">
+          <button class="btn btn-default">Idle</button>
+          <button class="btn btn-default" style="box-shadow:0 0 0 3px color-mix(in oklab, var(--ring) 30%, transparent);">Focus</button>
+          <button class="btn btn-default" disabled>Disabled</button>
+          <button class="btn btn-default"><i class="fa-solid fa-spinner fa-spin"></i> Cargando</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FORMS ============ -->
+  <section class="section">
+    <div class="section-h">
+      <h2>Forms</h2>
+      <span class="eyebrow">Input · Textarea · Select · Checkbox · Switch · Slider</span>
+    </div>
+    <div class="grid cols-2">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">Crear cuenta</div>
+          <div class="card-desc">Lo recibirás todo en 2 minutos.</div>
+        </div>
+        <div style="display:grid;gap:14px;">
+          <div>
+            <label class="label">Nombre completo</label>
+            <input class="input" placeholder="María Restrepo">
+          </div>
+          <div>
+            <label class="label">Correo corporativo</label>
+            <input class="input" type="email" placeholder="maria@empresa.co">
+          </div>
+          <div>
+            <label class="label">Mensaje</label>
+            <textarea class="textarea" placeholder="Cuéntanos en qué te podemos acompañar."></textarea>
+            <div class="help">Máx. 500 caracteres.</div>
+          </div>
+          <label class="cb">
+            <input type="checkbox" checked>
+            <span class="cb-box"></span>
+            <span style="font-size:13px;color:var(--foreground);">Acepto la política de privacidad</span>
+          </label>
+        </div>
+        <div class="card-footer">
+          <button class="btn btn-ghost">Cancelar</button>
+          <button class="btn btn-default">Crear cuenta</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">Preferencias</div>
+          <div class="card-desc">Configura cómo te contactamos.</div>
+        </div>
+        <div style="display:grid;gap:18px;">
+          <div>
+            <label class="label">Canal preferido</label>
+            <div class="select-trigger">
+              <span>WhatsApp</span>
+              <i class="fa-solid fa-chevron-down"></i>
+            </div>
+          </div>
+
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <div>
+              <div style="font-size:14px;font-weight:500;color:var(--foreground);">Notificaciones por correo</div>
+              <div class="help" style="margin-top:2px;">Resumen semanal de actividad.</div>
+            </div>
+            <label class="switch"><input type="checkbox" checked><span class="switch-track"></span><span class="switch-thumb"></span></label>
+          </div>
+
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <div>
+              <div style="font-size:14px;font-weight:500;color:var(--foreground);">Marketing</div>
+              <div class="help" style="margin-top:2px;">Novedades y casos de éxito.</div>
+            </div>
+            <label class="switch"><input type="checkbox"><span class="switch-track"></span><span class="switch-thumb"></span></label>
+          </div>
+
+          <div>
+            <label class="label">Volumen de mensajería <span style="color:var(--muted-foreground);font-weight:400;">— 60%</span></label>
+            <div class="slider">
+              <div class="slider-track" style="width:60%;"></div>
+              <div class="slider-thumb" style="left:calc(60% - 8px);"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ BADGES + TABS ============ -->
+  <section class="section">
+    <div class="section-h">
+      <h2>Badges &amp; Tabs</h2>
+      <span class="eyebrow">Status · navegación segmentada</span>
+    </div>
+    <div class="grid cols-2">
+      <div>
+        <label class="label">Variantes</label>
+        <div class="row">
+          <span class="badge badge-default">Default</span>
+          <span class="badge badge-secondary">Secondary</span>
+          <span class="badge badge-outline">Outline</span>
+          <span class="badge badge-success"><i class="fa-solid fa-circle" style="font-size:6px;"></i> En línea</span>
+          <span class="badge badge-destructive">Crítico</span>
+        </div>
+        <label class="label" style="margin-top:24px;">En contexto</label>
+        <div class="row" style="font-size:14px;color:var(--foreground);">
+          <span>Operación BBVA</span>
+          <span class="badge badge-success">Activo</span>
+          <span style="color:var(--muted-foreground);">·</span>
+          <span style="color:var(--muted-foreground);">Última sincronización hace 2 min</span>
+        </div>
+      </div>
+      <div>
+        <label class="label">Tabs</label>
+        <div class="tabs-list" role="tablist">
+          <button class="tab active">Resumen</button>
+          <button class="tab">Operaciones</button>
+          <button class="tab">Equipos</button>
+          <button class="tab">Reportes</button>
+        </div>
+        <div class="card" style="margin-top:14px;padding:18px;">
+          <div class="card-title" style="font-size:15px;">Resumen del día</div>
+          <div class="card-desc" style="margin-top:4px;">432 conversaciones · 98% SLA cumplido · CSAT 4.7</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CARDS + ALERT + DIALOG ============ -->
+  <section class="section">
+    <div class="section-h">
+      <h2>Cards, Alerts &amp; Dialog</h2>
+      <span class="eyebrow">Surface containers</span>
+    </div>
+    <div class="grid cols-3">
+      <div class="card">
+        <div class="row" style="justify-content:space-between;align-items:flex-start;">
+          <div>
+            <div class="eyebrow" style="color:var(--cat-1);">Operaciones activas</div>
+            <div style="font-family:var(--font-display);font-weight:700;font-size:36px;color:var(--foreground);letter-spacing:-0.02em;margin-top:8px;">128</div>
+          </div>
+          <span class="cat-chip" style="background:var(--tint-cyan);color:var(--cat-1);"><i class="fa-regular fa-headset"></i></span>
+        </div>
+        <div class="row" style="margin-top:12px;">
+          <span class="badge badge-success">+12 vs. ayer</span>
+        </div>
+      </div>
+      <div class="card">
+        <div class="row" style="justify-content:space-between;align-items:flex-start;">
+          <div>
+            <div class="eyebrow" style="color:var(--cat-2);">CSAT promedio</div>
+            <div style="font-family:var(--font-display);font-weight:700;font-size:36px;color:var(--foreground);letter-spacing:-0.02em;margin-top:8px;">4.78</div>
+          </div>
+          <span class="cat-chip" style="background:var(--tint-mint);color:var(--cat-2);"><i class="fa-regular fa-star"></i></span>
+        </div>
+        <div class="progress" style="margin-top:14px;"><div class="progress-bar" style="width:78%;background:var(--cat-2);"></div></div>
+      </div>
+      <div class="card">
+        <div class="row" style="justify-content:space-between;align-items:flex-start;">
+          <div>
+            <div class="eyebrow" style="color:var(--cat-3);">Insights IA</div>
+            <div style="font-family:var(--font-display);font-weight:700;font-size:36px;color:var(--foreground);letter-spacing:-0.02em;margin-top:8px;">23</div>
+          </div>
+          <span class="cat-chip" style="background:var(--tint-purple);color:var(--cat-3);"><i class="fa-regular fa-sparkles"></i></span>
+        </div>
+        <div class="help" style="margin-top:14px;">3 nuevos hoy</div>
+      </div>
+    </div>
+
+    <div style="display:grid;gap:14px;margin-top:24px;max-width:720px;">
+      <div class="alert">
+        <i class="fa-regular fa-circle-info"></i>
+        <div>
+          <div class="alert-title">Nueva versión disponible</div>
+          <div class="alert-desc">El panel de operaciones se actualizó con métricas de NPS en tiempo real.</div>
+        </div>
+      </div>
+      <div class="alert alert-destructive">
+        <i class="fa-regular fa-triangle-exclamation"></i>
+        <div>
+          <div class="alert-title">Sesión a punto de expirar</div>
+          <div class="alert-desc">Guarda tus cambios. Quedan 3 minutos.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ TABLE ============ -->
+  <section class="section">
+    <div class="section-h">
+      <h2>Table</h2>
+      <span class="eyebrow">Data list</span>
+    </div>
+    <div class="card" style="padding:0;overflow:hidden;">
+      <table class="table">
+        <thead>
+          <tr>
+            <th style="width:32px;"><label class="cb"><input type="checkbox"><span class="cb-box"></span></label></th>
+            <th>Agente</th>
+            <th>Operación</th>
+            <th>Estado</th>
+            <th>CSAT</th>
+            <th style="text-align:right;">Tickets</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><label class="cb"><input type="checkbox"><span class="cb-box"></span></label></td>
+            <td><div class="row" style="gap:8px;"><span class="avatar">MR</span><div><div style="color:var(--foreground);font-weight:500;">María Restrepo</div><div class="help" style="margin:0;">Senior · Banca</div></div></div></td>
+            <td>BBVA Colombia</td>
+            <td><span class="badge badge-success">Activo</span></td>
+            <td>4.92</td>
+            <td style="text-align:right;font-variant-numeric:tabular-nums;">142</td>
+          </tr>
+          <tr>
+            <td><label class="cb"><input type="checkbox" checked><span class="cb-box"></span></label></td>
+            <td><div class="row" style="gap:8px;"><span class="avatar">JL</span><div><div style="color:var(--foreground);font-weight:500;">Juan Lopera</div><div class="help" style="margin:0;">Mid · Telco</div></div></div></td>
+            <td>Claro Móvil</td>
+            <td><span class="badge badge-success">Activo</span></td>
+            <td>4.71</td>
+            <td style="text-align:right;font-variant-numeric:tabular-nums;">119</td>
+          </tr>
+          <tr>
+            <td><label class="cb"><input type="checkbox"><span class="cb-box"></span></label></td>
+            <td><div class="row" style="gap:8px;"><span class="avatar">DT</span><div><div style="color:var(--foreground);font-weight:500;">Diana Tobón</div><div class="help" style="margin:0;">Lead · Salud</div></div></div></td>
+            <td>Keralty</td>
+            <td><span class="badge badge-secondary">En pausa</span></td>
+            <td>4.55</td>
+            <td style="text-align:right;font-variant-numeric:tabular-nums;">87</td>
+          </tr>
+          <tr>
+            <td><label class="cb"><input type="checkbox"><span class="cb-box"></span></label></td>
+            <td><div class="row" style="gap:8px;"><span class="avatar">FA</span><div><div style="color:var(--foreground);font-weight:500;">Fabián Arango</div><div class="help" style="margin:0;">Senior · Retail</div></div></div></td>
+            <td>Alkosto</td>
+            <td><span class="badge badge-success">Activo</span></td>
+            <td>4.84</td>
+            <td style="text-align:right;font-variant-numeric:tabular-nums;">203</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ============ TYPOGRAPHY ============ -->
+  <section class="section">
+    <div class="section-h">
+      <h2>Typography hierarchy</h2>
+      <span class="eyebrow">Display = Montserrat · Body/UI = GeistSans</span>
+    </div>
+    <div class="card">
+      <div style="font-family:var(--font-display);font-weight:800;font-size:64px;line-height:1.1;letter-spacing:-0.02em;color:var(--foreground);">Display XL</div>
+      <div style="font-family:var(--font-display);font-weight:700;font-size:48px;line-height:1.15;letter-spacing:-0.015em;color:var(--foreground);margin-top:12px;">Display</div>
+      <div style="font-family:var(--font-display);font-weight:700;font-size:36px;line-height:1.2;letter-spacing:-0.01em;color:var(--foreground);margin-top:12px;">Heading 1</div>
+      <div style="font-family:var(--font-display);font-weight:700;font-size:26px;color:var(--foreground);margin-top:12px;">Heading 2</div>
+      <div style="font-family:var(--font-display);font-weight:600;font-size:20px;color:var(--foreground);margin-top:12px;">Heading 3</div>
+      <hr style="border:none;border-top:1px solid var(--border);margin:24px 0;">
+      <div style="font-size:18px;line-height:1.55;color:var(--muted-foreground);">Body Large — GeistSans 18 / 28. Texto largo y sostenido en páginas marketing.</div>
+      <div style="font-size:16px;line-height:1.5;color:var(--muted-foreground);margin-top:8px;">Body — GeistSans 16 / 24. Body por defecto en producto.</div>
+      <div style="font-size:14px;line-height:1.45;color:var(--muted-foreground);margin-top:8px;font-weight:500;">Body Small — GeistSans 14 / 20. Listas densas, tablas, side panels.</div>
+      <div style="font-size:12px;line-height:1.35;color:var(--muted-foreground);margin-top:8px;">Caption — GeistSans 12 / 16. Helpers de formularios, footnotes.</div>
+      <div class="eyebrow" style="margin-top:14px;">EYEBROW · Cyan, uppercase, 0.08em</div>
+    </div>
+  </section>
+
+  <!-- ============ COLORS ============ -->
+  <section class="section">
+    <div class="section-h">
+      <h2>Token mapping</h2>
+      <span class="eyebrow">shadcn semantic → emtelco</span>
+    </div>
+    <div class="card" style="padding:0;overflow:hidden;">
+      <table class="table">
+        <thead>
+          <tr><th>Token</th><th>Light</th><th>Dark</th><th>Mapped to</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code style="font-family:var(--font-mono);font-size:12px;">--primary</code></td><td><span style="display:inline-block;width:14px;height:14px;border-radius:3px;background:oklch(0.273 0.169 269);vertical-align:middle;"></span> Navy</td><td><span style="display:inline-block;width:14px;height:14px;border-radius:3px;background:oklch(0.730 0.151 230);vertical-align:middle;"></span> Cyan</td><td>Brand main</td></tr>
+          <tr><td><code style="font-family:var(--font-mono);font-size:12px;">--ring</code></td><td><span style="display:inline-block;width:14px;height:14px;border-radius:3px;background:oklch(0.730 0.151 230);vertical-align:middle;"></span> Cyan</td><td><span style="display:inline-block;width:14px;height:14px;border-radius:3px;background:oklch(0.730 0.151 230);vertical-align:middle;"></span> Cyan</td><td>Focus / hover signal</td></tr>
+          <tr><td><code style="font-family:var(--font-mono);font-size:12px;">--accent</code></td><td><span style="display:inline-block;width:14px;height:14px;border-radius:3px;background:oklch(0.961 0.034 230);vertical-align:middle;border:1px solid var(--border);"></span> Cyan tint</td><td><span style="display:inline-block;width:14px;height:14px;border-radius:3px;background:oklch(0.330 0.130 245);vertical-align:middle;"></span> Navy mid</td><td>Hover wash</td></tr>
+          <tr><td><code style="font-family:var(--font-mono);font-size:12px;">--secondary</code></td><td><span style="display:inline-block;width:14px;height:14px;border-radius:3px;background:oklch(0.965 0.014 269);vertical-align:middle;border:1px solid var(--border);"></span> Indigo tint</td><td><span style="display:inline-block;width:14px;height:14px;border-radius:3px;background:oklch(0.275 0.130 269);vertical-align:middle;"></span> Navy mid</td><td>Quiet chips</td></tr>
+          <tr><td><code style="font-family:var(--font-mono);font-size:12px;">--muted-foreground</code></td><td><span style="display:inline-block;width:14px;height:14px;border-radius:3px;background:oklch(0.547 0.034 256);vertical-align:middle;"></span> Slate</td><td><span style="display:inline-block;width:14px;height:14px;border-radius:3px;background:oklch(0.760 0.030 256);vertical-align:middle;"></span> Slate light</td><td>Body copy</td></tr>
+          <tr><td><code style="font-family:var(--font-mono);font-size:12px;">--radius</code></td><td colspan="2">0.5rem (default shadcn)</td><td>Sin cambios</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="note">
+      <strong>Regla de oro:</strong> nunca tocas los radios, sombras ni proporciones de los componentes shadcn. Solo remapeas los <em>tokens semánticos</em> (variables CSS) a los colores de marca, y reemplazas la familia de display por Montserrat. Body, inputs, botones siguen en GeistSans. Si necesitas un color que no existe en el sistema (ej. mint para "live"), créalo como utility o token nuevo — no sobreescribas los de shadcn.
+    </div>
+  </section>
+
+</div>
+
+<script>
+  const btn = document.getElementById('themeBtn');
+  const label = document.getElementById('themeLabel');
+  const KEY = 'emtelco-shadcn-theme';
+  const saved = localStorage.getItem(KEY);
+  if (saved === 'dark') {
+    document.documentElement.classList.add('dark');
+    label.textContent = 'Light';
+    btn.firstElementChild.className = 'fa-regular fa-sun';
+  }
+  btn.addEventListener('click', () => {
+    const isDark = document.documentElement.classList.toggle('dark');
+    localStorage.setItem(KEY, isDark ? 'dark' : 'light');
+    label.textContent = isDark ? 'Light' : 'Dark';
+    btn.firstElementChild.className = isDark ? 'fa-regular fa-sun' : 'fa-regular fa-moon';
+  });
+</script>
+
+</body>
+</html>
